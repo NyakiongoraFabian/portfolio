@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A browser-based hardware inventory manager for tracking devices, assignments, status, condition, and locations."
+    />
+    <title>Hardware Inventory</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="hardware-inventory.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="hardware-inventory.html" aria-label="Hardware Inventory home">
+          <span class="brand-mark" aria-hidden="true">HI</span>
+          <span>Hardware<br />Inventory</span>
+        </a>
+
+        <nav aria-label="Inventory navigation">
+          <a class="nav-link is-active" href="#inventory">
+            <span aria-hidden="true">▦</span> Inventory
+          </a>
+          <a class="nav-link" href="#dashboard">
+            <span aria-hidden="true">◫</span> Dashboard
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p>Data is saved locally in this browser.</p>
+          <a href="index.html">← Portfolio home</a>
+        </div>
+      </aside>
+
+      <main id="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Asset management</p>
+            <h1>Hardware inventory</h1>
+            <p class="topbar-subtitle">Track, assign, and maintain every device in one place.</p>
+          </div>
+          <div class="topbar-actions">
+            <input id="import-input" type="file" accept=".csv,text/csv" hidden />
+            <button class="button button-secondary" id="import-button" type="button">
+              Import CSV
+            </button>
+            <button class="button button-secondary" id="export-button" type="button">
+              Export CSV
+            </button>
+            <button class="button button-primary" id="add-button" type="button">
+              + Add hardware
+            </button>
+          </div>
+        </header>
+
+        <section class="dashboard" id="dashboard" aria-label="Inventory summary">
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-blue" aria-hidden="true">▦</span>
+            <div>
+              <span>Total assets</span>
+              <strong id="total-count">0</strong>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-green" aria-hidden="true">✓</span>
+            <div>
+              <span>Available</span>
+              <strong id="available-count">0</strong>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-purple" aria-hidden="true">●</span>
+            <div>
+              <span>Assigned</span>
+              <strong id="assigned-count">0</strong>
+            </div>
+          </article>
+          <article class="stat-card">
+            <span class="stat-icon stat-icon-orange" aria-hidden="true">!</span>
+            <div>
+              <span>Needs attention</span>
+              <strong id="attention-count">0</strong>
+            </div>
+          </article>
+        </section>
+
+        <section class="inventory-panel" id="inventory" aria-labelledby="inventory-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="inventory-title">All hardware</h2>
+              <p id="result-summary">Showing 0 assets</p>
+            </div>
+            <div class="filters" aria-label="Inventory filters">
+              <label class="search-field">
+                <span class="sr-only">Search hardware</span>
+                <span aria-hidden="true">⌕</span>
+                <input id="search-input" type="search" placeholder="Search assets..." />
+              </label>
+              <label>
+                <span class="sr-only">Filter by status</span>
+                <select id="status-filter">
+                  <option value="">All statuses</option>
+                  <option value="Available">Available</option>
+                  <option value="Assigned">Assigned</option>
+                  <option value="In Repair">In Repair</option>
+                  <option value="Retired">Retired</option>
+                </select>
+              </label>
+              <label>
+                <span class="sr-only">Filter by category</span>
+                <select id="category-filter">
+                  <option value="">All categories</option>
+                  <option value="Laptop">Laptop</option>
+                  <option value="Desktop">Desktop</option>
+                  <option value="Monitor">Monitor</option>
+                  <option value="Printer">Printer</option>
+                  <option value="Scanner">Scanner</option>
+                  <option value="Projector">Projector</option>
+                  <option value="Conference Equipment">Conference Equipment</option>
+                  <option value="Phone">Phone</option>
+                  <option value="Tablet">Tablet</option>
+                  <option value="Docking Station">Docking Station</option>
+                  <option value="UPS">UPS</option>
+                  <option value="Server">Server</option>
+                  <option value="Storage">Storage</option>
+                  <option value="Audio">Audio</option>
+                  <option value="Camera">Camera</option>
+                  <option value="Peripheral">Peripheral</option>
+                  <option value="Network">Network</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+              <label>
+                <span class="sr-only">Filter by condition</span>
+                <select id="condition-filter">
+                  <option value="">All conditions</option>
+                  <option value="Excellent">Excellent</option>
+                  <option value="Good">Good</option>
+                  <option value="Fair">Fair</option>
+                  <option value="Poor">Poor</option>
+                </select>
+              </label>
+              <label>
+                <span class="sr-only">Filter by location</span>
+                <select id="location-filter">
+                  <option value="">All locations</option>
+                </select>
+              </label>
+              <label>
+                <span class="sr-only">Sort hardware</span>
+                <select id="sort-filter">
+                  <option value="name-asc">Name: A–Z</option>
+                  <option value="name-desc">Name: Z–A</option>
+                  <option value="tag-asc">Asset tag</option>
+                  <option value="purchase-desc">Newest purchase</option>
+                  <option value="purchase-asc">Oldest purchase</option>
+                </select>
+              </label>
+              <button class="filter-clear" id="clear-filters" type="button">
+                Clear filters
+              </button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Assigned to</th>
+                  <th>Location</th>
+                  <th>Condition</th>
+                  <th><span class="sr-only">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="inventory-body"></tbody>
+            </table>
+            <div class="empty-state" id="empty-state" hidden>
+              <span aria-hidden="true">▦</span>
+              <h3>No hardware found</h3>
+              <p>Try changing your filters or add a new asset.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="asset-dialog" id="asset-dialog">
+      <form id="asset-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">Hardware details</p>
+            <h2 id="dialog-title">Add hardware</h2>
+          </div>
+          <button class="icon-button" id="close-dialog" type="button" aria-label="Close">
+            ×
+          </button>
+        </div>
+
+        <input id="asset-id" name="id" type="hidden" />
+        <div class="form-grid">
+          <label class="field">
+            <span>Asset tag *</span>
+            <input id="asset-tag" name="assetTag" type="text" maxlength="40" required />
+          </label>
+          <label class="field">
+            <span>Hardware name *</span>
+            <input id="asset-name" name="name" type="text" maxlength="80" required />
+          </label>
+          <label class="field">
+            <span>Category *</span>
+            <select id="asset-category" name="category" required>
+              <option value="">Select category</option>
+              <option value="Laptop">Laptop</option>
+              <option value="Desktop">Desktop</option>
+              <option value="Monitor">Monitor</option>
+              <option value="Printer">Printer</option>
+              <option value="Scanner">Scanner</option>
+              <option value="Projector">Projector</option>
+              <option value="Conference Equipment">Conference Equipment</option>
+              <option value="Phone">Phone</option>
+              <option value="Tablet">Tablet</option>
+              <option value="Docking Station">Docking Station</option>
+              <option value="UPS">UPS</option>
+              <option value="Server">Server</option>
+              <option value="Storage">Storage</option>
+              <option value="Audio">Audio</option>
+              <option value="Camera">Camera</option>
+              <option value="Peripheral">Peripheral</option>
+              <option value="Network">Network</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Status *</span>
+            <select id="asset-status" name="status" required>
+              <option value="Available">Available</option>
+              <option value="Assigned">Assigned</option>
+              <option value="In Repair">In Repair</option>
+              <option value="Retired">Retired</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Manufacturer</span>
+            <input id="asset-manufacturer" name="manufacturer" type="text" maxlength="60" />
+          </label>
+          <label class="field">
+            <span>Model</span>
+            <input id="asset-model" name="model" type="text" maxlength="60" />
+          </label>
+          <label class="field">
+            <span>Serial number</span>
+            <input id="asset-serial" name="serial" type="text" maxlength="80" />
+          </label>
+          <label class="field">
+            <span>Assigned to</span>
+            <input id="asset-assignee" name="assignedTo" type="text" maxlength="80" />
+          </label>
+          <label class="field">
+            <span>Location</span>
+            <input id="asset-location" name="location" type="text" maxlength="80" />
+          </label>
+          <label class="field">
+            <span>Condition *</span>
+            <select id="asset-condition" name="condition" required>
+              <option value="Excellent">Excellent</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+              <option value="Poor">Poor</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Purchase date</span>
+            <input id="asset-purchase-date" name="purchaseDate" type="date" />
+          </label>
+          <label class="field">
+            <span>Purchase cost</span>
+            <input
+              id="asset-purchase-cost"
+              name="purchaseCost"
+              type="number"
+              min="0"
+              step="0.01"
+            />
+          </label>
+          <label class="field field-wide">
+            <span>Notes</span>
+            <textarea id="asset-notes" name="notes" rows="3" maxlength="300"></textarea>
+          </label>
+        </div>
+
+        <p class="form-error" id="form-error" role="alert"></p>
+        <div class="dialog-actions">
+          <button class="button button-secondary" id="cancel-dialog" type="button">
+            Cancel
+          </button>
+          <button class="button button-primary" type="submit">Save hardware</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="confirm-dialog" id="confirm-dialog">
+      <form method="dialog">
+        <h2>Delete hardware?</h2>
+        <p>This asset will be permanently removed from your inventory.</p>
+        <div class="dialog-actions">
+          <button class="button button-secondary" value="cancel">Cancel</button>
+          <button class="button button-danger" id="confirm-delete" value="delete">
+            Delete
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="hardware-inventory.js"></script>
+  </body>
+</html>
