@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Add a project to Fabian Nyakiongora Onserio's portfolio."
+    />
+    <title>Add a Project — Fabian Nyakiongora Onserio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <main class="project-form-page" id="main">
+      <header class="project-form-header">
+        <a class="logo" href="index.html" aria-label="Fabian's portfolio home">
+          FNO<span>.</span>
+        </a>
+        <a href="index.html#work">← Back to portfolio</a>
+      </header>
+
+      <div class="project-form-layout">
+        <div class="project-form-intro">
+          <p class="eyebrow">Portfolio editor</p>
+          <h1>Add a project.</h1>
+          <p>
+            Create a new project card for this browser. Your project will appear
+            on the portfolio and stay saved on this device.
+          </p>
+        </div>
+
+        <form class="project-form" id="project-form">
+          <div class="form-field">
+            <label for="project-title">Project title</label>
+            <input
+              id="project-title"
+              name="title"
+              type="text"
+              maxlength="80"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="project-category">Category</label>
+            <input
+              id="project-category"
+              name="category"
+              type="text"
+              maxlength="100"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="project-url">Project URL <span>(optional)</span></label>
+            <input
+              id="project-url"
+              name="url"
+              type="url"
+              inputmode="url"
+              placeholder="https://example.com"
+              autocomplete="url"
+            />
+          </div>
+
+          <div class="form-field">
+            <label for="project-description">Description <span>(optional)</span></label>
+            <textarea
+              id="project-description"
+              name="description"
+              maxlength="240"
+              rows="3"
+            ></textarea>
+          </div>
+
+          <div class="form-field">
+            <label for="project-color">Card color</label>
+            <input
+              id="project-color"
+              name="color"
+              type="color"
+              value="#c9fe57"
+            />
+          </div>
+
+          <button class="button button-primary" type="submit">Add project</button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </main>
+
+    <script src="add-project.js"></script>
+  </body>
+</html>
