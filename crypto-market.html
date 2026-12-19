@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A safe paper-trading crypto market tracker focused on daily gainers."
+    />
+    <title>Crypto Market Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="crypto-market.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="crypto-market.html" aria-label="Crypto Market Tracker home">
+          <span class="brand-mark" aria-hidden="true">C</span>
+          <span>Crypto Market</span>
+        </a>
+        <nav aria-label="Market navigation">
+          <a class="is-active" href="#market">Market</a>
+          <a href="#watchlist">Watchlist</a>
+        </nav>
+        <div class="header-actions">
+          <span class="demo-pill">Paper trading</span>
+          <button class="header-button" id="demo-deposit-button" type="button">
+            Demo deposit
+          </button>
+          <button class="header-button" id="demo-withdraw-button" type="button">
+            Demo withdraw
+          </button>
+          <label class="currency-control">
+            <span class="sr-only">Currency</span>
+            <select id="currency-select">
+              <option value="usd">USD</option>
+            </select>
+          </label>
+          <button class="icon-button" id="refresh-button" type="button" aria-label="Refresh market data">
+            ↻
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">Paper trading · Live market data</p>
+            <h1 id="page-title">Track daily gainers.<br /><span>Practice safely.</span></h1>
+            <p class="hero-copy">
+              Monitor cumulative daily gainers and practice with a simulated wallet.
+              No real deposits, withdrawals, or guaranteed profits.
+            </p>
+          </div>
+          <div class="hero-status" id="hero-status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <div>
+              <strong id="market-status">Connecting to market data</strong>
+              <span id="last-updated">Waiting for first update</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="market-summary" aria-label="Global market summary">
+          <article class="summary-card">
+            <span>Demo balance</span>
+            <strong id="demo-balance">$10.00</strong>
+            <small id="demo-balance-detail">Starting demo balance</small>
+          </article>
+          <article class="summary-card">
+            <span>Cumulative daily gain</span>
+            <strong id="cumulative-gain">—</strong>
+            <small>Sum of positive 24h changes</small>
+          </article>
+          <article class="summary-card">
+            <span>Trust Wallet networks</span>
+            <strong id="trust-wallet-count">—</strong>
+            <small>Publicly supported blockchains</small>
+          </article>
+          <article class="summary-card summary-card-accent">
+            <span>Daily gainers tracked</span>
+            <strong id="gainer-count">—</strong>
+            <small>Coins up over the last 24h</small>
+          </article>
+        </section>
+
+        <section class="progress-panel" id="profit-progress" aria-labelledby="progress-title">
+          <div class="progress-heading">
+            <div>
+              <p class="eyebrow">Demo performance</p>
+              <h2 id="progress-title">Profit progress</h2>
+            </div>
+            <div class="progress-summary">
+              <span>Demo profit</span>
+              <strong id="demo-profit">$0.00</strong>
+              <small id="demo-profit-percent">0.00% since start</small>
+            </div>
+          </div>
+          <div class="progress-grid">
+            <article class="progress-card">
+              <span>Starting balance</span>
+              <strong id="starting-balance">$10.00</strong>
+              <small>Initial paper-trading balance</small>
+            </article>
+            <article class="progress-card">
+              <span>Current balance</span>
+              <strong id="current-balance">$10.00</strong>
+              <small>Live demo wallet value</small>
+            </article>
+            <article class="progress-card">
+              <span>Deposits</span>
+              <strong id="total-deposits">$0.00</strong>
+              <small>Simulated funds added</small>
+            </article>
+            <article class="progress-card">
+              <span>Withdrawals</span>
+              <strong id="total-withdrawals">$0.00</strong>
+              <small>Simulated funds removed</small>
+            </article>
+          </div>
+          <div class="history-heading">
+            <h3>Wallet activity</h3>
+            <button class="header-button" id="clear-history-button" type="button">
+              Clear history
+            </button>
+          </div>
+          <div class="activity-list" id="activity-list">
+            <p class="activity-empty">No demo wallet activity yet.</p>
+          </div>
+        </section>
+
+        <section class="movers-section" aria-labelledby="movers-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">24-hour movers</p>
+              <h2 id="movers-title">Top gainers</h2>
+            </div>
+            <p>Largest 24-hour gains among Binance and OKX USDT pairs.</p>
+          </div>
+          <div class="mover-grid" id="mover-grid"></div>
+        </section>
+
+        <section class="market-panel" id="market" aria-labelledby="market-title">
+          <div class="panel-heading">
+            <div>
+              <h2 id="market-title">Market overview</h2>
+              <p id="result-summary">Loading market data...</p>
+            </div>
+            <div class="panel-controls">
+              <label class="search-control">
+                <span class="sr-only">Search cryptocurrencies</span>
+                <span aria-hidden="true">⌕</span>
+                <input id="market-search" type="search" placeholder="Search coin..." />
+              </label>
+              <label>
+                <span class="sr-only">Sort market</span>
+                <select id="sort-select">
+                  <option value="change-desc">24h gain: high to low</option>
+                  <option value="change-asc">24h change: low to high</option>
+                  <option value="price">Price: high to low</option>
+                  <option value="volume">24h volume</option>
+                  <option value="name">Name: A–Z</option>
+                </select>
+              </label>
+              <label>
+                <span class="sr-only">Filter market source</span>
+                <select id="source-select">
+                  <option value="">All sources</option>
+                  <option value="Binance">Binance</option>
+                  <option value="OKX">OKX</option>
+                  <option value="Both">Binance + OKX</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="view-tabs" role="tablist" aria-label="Market views">
+            <button class="view-tab is-active" type="button" data-view="gainers" role="tab">
+              Gainers
+            </button>
+            <button class="view-tab" type="button" data-view="watchlist" role="tab" id="watchlist">
+              Watchlist
+            </button>
+            <button class="view-tab" type="button" data-view="progress" role="tab">
+              Profit progress
+            </button>
+          </div>
+
+          <div class="error-banner" id="error-banner" role="alert" hidden></div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Asset</th>
+                  <th>Price</th>
+                  <th>24h</th>
+                  <th>24h volume</th>
+                  <th>Source</th>
+                  <th><span class="sr-only">Watchlist</span></th>
+                </tr>
+              </thead>
+              <tbody id="market-body"></tbody>
+            </table>
+            <div class="empty-state" id="empty-state" hidden>
+              <span aria-hidden="true">◌</span>
+              <h3>No coins found</h3>
+              <p>Try another search or switch market view.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="disclaimer" aria-label="Financial disclaimer">
+          <strong>Paper trading only.</strong>
+          <p>
+            Deposits and withdrawals are simulated and stay in this browser. This
+            tracker does not move real funds, execute trades, provide financial advice,
+            or guarantee profits. Cryptocurrency prices are volatile.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="wallet-dialog" id="wallet-dialog">
+      <form id="wallet-form">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow">Paper trading wallet</p>
+            <h2 id="wallet-dialog-title">Demo deposit</h2>
+          </div>
+          <button class="icon-button" id="close-wallet-dialog" type="button" aria-label="Close">
+            ×
+          </button>
+        </div>
+        <input id="wallet-action" name="action" type="hidden" value="deposit" />
+        <p class="wallet-description" id="wallet-description">
+          Add simulated crypto to your demo wallet. The minimum demo deposit is $10.
+        </p>
+        <div class="wallet-fields">
+          <label class="field">
+            <span>Crypto asset</span>
+            <select id="wallet-asset" name="asset">
+              <option value="USDT">USDT</option>
+              <option value="BTC">BTC</option>
+              <option value="ETH">ETH</option>
+              <option value="BNB">BNB</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Amount</span>
+            <input
+              id="wallet-amount"
+              name="amount"
+              type="number"
+              min="0"
+              step="0.000001"
+              inputmode="decimal"
+              required
+            />
+          </label>
+        </div>
+        <p class="wallet-error" id="wallet-error" role="alert"></p>
+        <div class="wallet-actions">
+          <button class="header-button" id="cancel-wallet-dialog" type="button">
+            Cancel
+          </button>
+          <button class="header-button header-button-primary" id="wallet-submit" type="submit">
+            Add demo deposit
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="crypto-market.js"></script>
+  </body>
+</html>
